@@ -3,9 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abdul Hadi — Designed to Stand Out</title>
-<meta name="claude:search" content="Portfolio website for a graphic designer and video editor. A dark scroll-driven 3D ribbon of project images lands in a grid, followed by a project index, about, services and contact; each project opens its own case page with full-width images, like a Behance gallery.">
-<meta name="description" content="Portfolio of Abdul Hadi, a Karachi-based graphic designer and video editor: packaging, brand identity, billboards and social creatives.">
+<title>Abdul Hadi | Graphic Designer &amp; Video Editor in Karachi</title>
+<!--seo-->
+<link rel="canonical" href="https://hadiportfolio.github.io/">
+<meta name="author" content="Abdul Hadi">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Abdul Hadi Portfolio">
+<meta property="og:title" content="Abdul Hadi | Graphic Designer &amp; Video Editor in Karachi">
+<meta property="og:description" content="Abdul Hadi is a graphic designer and video editor in Karachi, Pakistan. Packaging, logo and brand identity, billboards, social media creatives, product ads and AI videos for brands in Pakistan and the UAE.">
+<meta property="og:url" content="https://hadiportfolio.github.io/">
+<meta property="og:image" content="https://hadiportfolio.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abdul Hadi | Graphic Designer &amp; Video Editor in Karachi">
+<meta name="twitter:description" content="Abdul Hadi is a graphic designer and video editor in Karachi, Pakistan. Packaging, logo and brand identity, billboards, social media creatives, product ads and AI videos for brands in Pakistan and the UAE.">
+<meta name="twitter:image" content="https://hadiportfolio.github.io/assets/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://hadiportfolio.github.io/#hadi", "name": "Abdul Hadi", "jobTitle": "Graphic Designer & Video Editor", "url": "https://hadiportfolio.github.io/", "image": "https://hadiportfolio.github.io/assets/og-image.jpg", "sameAs": ["https://www.behance.net/zenithdesign09", "https://www.linkedin.com/in/abdul-hadi-41a5092ab"], "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "knowsAbout": ["Packaging design", "Brand identity", "Logo design", "Social media design", "Billboard design", "Video editing", "AI video generation"]}, {"@type": "WebSite", "@id": "https://hadiportfolio.github.io/#site", "url": "https://hadiportfolio.github.io/", "name": "Abdul Hadi Portfolio", "author": {"@id": "https://hadiportfolio.github.io/#hadi"}}]}</script>
+<!--/seo-->
+<meta name="description" content="Abdul Hadi is a graphic designer and video editor in Karachi, Pakistan. Packaging, logo and brand identity, billboards, social media creatives, product ads and AI videos for brands in Pakistan and the UAE.">
 <link rel="modulepreload" href="assets/vendor/three.module.min.js">
 <link rel="preload" as="image" href="assets/avatar.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,8 +186,8 @@ body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:
 
 /* ---------- intro: greeting on the first frame, before the headline arrives ---------- */
 #intro{position:absolute;left:32px;right:32px;top:0;height:100%;pointer-events:none;text-align:center}
-#intro p{position:absolute;left:0;right:0;margin:0}
-.ihi{bottom:62.5%;padding-bottom:clamp(18px,2.4vw,40px);font-size:clamp(46px,7.4vw,150px);line-height:.95;letter-spacing:-.055em;font-weight:400;color:var(--ink)}
+#intro p,#intro h1{position:absolute;left:0;right:0;margin:0}
+.ihi{margin:0;bottom:62.5%;padding-bottom:clamp(18px,2.4vw,40px);font-size:clamp(46px,7.4vw,150px);line-height:.95;letter-spacing:-.055em;font-weight:400;color:var(--ink)}
 .ihi span{color:var(--mid)}
 .ihi b{font-weight:400}
 .irole{top:calc(37.5% + clamp(22px,2.6vw,44px));font:400 clamp(12px,.95vw,15px) 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
@@ -299,17 +319,17 @@ header .logo{font-size:14px!important;gap:7px!important;letter-spacing:.06em!imp
 <body>
 <div id="track">
   <main class="stage" id="stage">
-    <h1 aria-label="Designed to stand out">
+    <h2 aria-label="Designed to stand out">
       <div class="hl" id="l1" aria-hidden="true"><span>DESIGNED TO</span></div>
       <div class="hl" id="l2" aria-hidden="true"><span>STAND OUT</span></div>
-    </h1>
+    </h2>
     <canvas id="glb" aria-hidden="true"></canvas>
     <div id="char" aria-hidden="true"><img src="assets/avatar2.webp" alt="" width="543" height="1098" decoding="async"></div>
     <div id="cap">Graphic designer &amp; video editor based in Karachi.</div>
     <div id="glow"></div>
     <div id="cross"><i>+</i></div>
     <div id="intro">
-      <p class="ihi"><span>Hi, I’m</span> <b>Abdul Hadi</b></p>
+      <h1 class="ihi"><span>Hi, I’m</span> <b>Abdul Hadi</b></h1>
       <p class="irole">Graphic designer &amp; video editor <em>—</em> Karachi</p>
       <div class="iava"><img src="assets/avatar.webp" alt="Illustrated portrait of Abdul Hadi" width="543" height="1097" decoding="async"></div>
       <div class="itools" aria-label="Tools I use">
