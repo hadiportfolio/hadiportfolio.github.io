@@ -328,6 +328,11 @@ header .logo{font-size:14px!important;gap:7px!important;letter-spacing:.06em!imp
 .morebtn:active .mb{transform:scale(.92)}
 .cvwrap{margin-top:34px}
 @media (max-width:760px){.morebtn{height:56px;padding:0 7px 0 24px;gap:14px;font-size:16px}.morebtn .mb{width:42px;height:42px}}
+
+/* ---------- pinned sections sit right under their heading ---------- */
+.dpin{height:auto;padding:28px 0 36px}
+.reels:not(.fit) .rpin{height:auto;padding:24px 0 30px}
+@media (max-width:760px){#track{height:330vh}.sec{padding-top:52px}}
 </style>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
@@ -743,12 +748,14 @@ loop();
 
 /* ---------- poster deck: scroll brings the next project to the front ---------- */
 {
-  const deck = document.querySelector('.deck'), pcs = [...deck.querySelectorAll('.pc')], N = pcs.length;
+  const deck = document.querySelector('.deck'), pcs = [...deck.querySelectorAll('.pc')], N = pcs.length, dpin = deck.querySelector('.dpin');
+  const dcenter = () => { dpin.style.top = Math.max(64, (innerHeight - dpin.offsetHeight) / 2) + 'px'; };
+  dcenter(); addEventListener('resize', dcenter); addEventListener('load', dcenter);
   const num = $('dnum'), title = $('dtitle'), cat = $('dcat'), link = $('dlink'), fill = $('dfill');
   let cur = 0, target = 0, shown = -1, running = false;
   const read = () => {
-    const r = deck.getBoundingClientRect(), len = r.height - innerHeight;
-    target = clamp(-r.top / len) * (N - 1);
+    const r = deck.getBoundingClientRect(), t = parseFloat(dpin.style.top) || 0, len = Math.max(1, r.height - dpin.offsetHeight);
+    target = clamp((t - r.top) / len) * (N - 1);
   };
   const draw = () => {
     cur += (target - cur) * .12;
@@ -795,14 +802,15 @@ loop();
 {
   const reels = [...document.querySelectorAll('.reel')];
   document.querySelectorAll('.reels').forEach(box => {
-  const track = box.querySelector('.rtrack'), fill = box.querySelector('.rbar i');
+  const track = box.querySelector('.rtrack'), fill = box.querySelector('.rbar i'), pin = box.querySelector('.rpin');
+  const center = () => { pin.style.top = box.classList.contains('fit') ? '' : Math.max(64, (innerHeight - pin.offsetHeight) / 2) + 'px'; };
   let tx = 0, ttx = 0, run = false;
-  const fit = () => { box.classList.remove('fit'); box.style.marginTop=''; box.classList.toggle('fit', track.scrollWidth <= innerWidth); if (!box.classList.contains('fit')) box.style.marginTop = Math.min(0, 28 - track.offsetTop) + 'px'; };
+  const fit = () => { box.classList.remove('fit'); box.classList.toggle('fit', track.scrollWidth <= innerWidth); center(); };
   fit(); addEventListener('resize', fit);
   const read = () => {
-    const r = box.getBoundingClientRect(), len = Math.max(1, r.height - innerHeight);
+    const r = box.getBoundingClientRect(), t = parseFloat(pin.style.top) || 0, len = Math.max(1, r.height - pin.offsetHeight);
     const max = Math.max(0, track.scrollWidth - innerWidth);
-    const k = clamp(-r.top / len); ttx = -k * max; fill.style.transform = `scaleX(${k})`;
+    const k = clamp((t - r.top) / len); ttx = -k * max; fill.style.transform = `scaleX(${k})`;
   };
   const step = () => {
     tx += (ttx - tx) * .12; if (Math.abs(ttx - tx) < .3) tx = ttx;
@@ -839,10 +847,5 @@ loop();
 </script>
 <a class="wafab" href="https://wa.me/923422415292?text=Hi%20Abdul%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Message Abdul Hadi on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H8.5z"/><circle cx="9" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".9" fill="currentColor" stroke="none"/></svg><span>Chat on WhatsApp</span></a>
 
-<script>
-/* pull pinned deck up so it sits right under its heading */
-(()=>{const d=document.querySelector('.deck'),st=d&&d.querySelector('.dstage');if(!st)return;
-const pull=()=>{d.style.marginTop='';d.style.marginTop=Math.min(0,28-st.offsetTop)+'px'};pull();addEventListener('resize',pull);addEventListener('load',pull)})();
-</script>
 </body>
 </html>
