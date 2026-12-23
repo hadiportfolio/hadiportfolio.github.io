@@ -97,19 +97,19 @@ header .logo{font-size:14px!important;gap:7px!important;letter-spacing:.06em!imp
 }
 
 /* ---------- buttons v2 ---------- */
-.morebtn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:18px;height:62px;padding:0 9px 0 30px;border:1px solid rgba(244,241,234,.22);border-radius:99px;background:rgba(244,241,234,.035);color:var(--ink);text-decoration:none;font:500 13px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;transition:color .45s cubic-bezier(.7,0,.2,1),border-color .3s}
+.morebtn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:18px;height:62px;padding:0 9px 0 30px;border:1px solid rgba(244,241,234,.22);border-radius:99px;background:rgba(244,241,234,.035);color:var(--ink);text-decoration:none;font:500 clamp(17px,1.35vw,20px)/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-.015em;text-transform:none;transition:color .45s cubic-bezier(.7,0,.2,1),border-color .3s}
 .morebtn::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .55s cubic-bezier(.7,0,.2,1)}
 .morebtn .mb{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:99px;background:#ff5a1f;color:#0e0e0e;transition:transform .55s cubic-bezier(.7,0,.2,1)}
 .morebtn .mb svg{width:18px;height:18px;transform:rotate(-45deg);transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.morebtn small{font:inherit;font-size:10.5px;color:var(--mid);letter-spacing:.1em;transition:color .45s}
+.morebtn small{font:500 11px/1 'IBM Plex Mono',monospace;color:var(--mid);letter-spacing:.1em;padding:4px 7px;border:1px solid rgba(244,241,234,.18);border-radius:6px;margin-left:-4px;transition:color .45s}
 .morebtn:hover,.morebtn:focus-visible{color:#0e0e0e;border-color:var(--ink)}
 .morebtn:hover::before,.morebtn:focus-visible::before{transform:scaleX(1)}
 .morebtn:hover .mb svg,.morebtn:focus-visible .mb svg{transform:rotate(0)}
-.morebtn:hover small{color:#6b6b6b}
+.morebtn:hover small{color:#6b6b6b;border-color:rgba(14,14,14,.2)}
 .morebtn.dl .mb svg{transform:none}.morebtn.dl:hover .mb svg{transform:translateY(2px)}
 .morebtn:active .mb{transform:scale(.92)}
 .cvwrap{margin-top:34px}
-@media (max-width:760px){.morebtn{height:56px;padding:0 7px 0 24px;gap:14px;font-size:12px}.morebtn .mb{width:42px;height:42px}}
+@media (max-width:760px){.morebtn{height:56px;padding:0 7px 0 24px;gap:14px;font-size:16px}.morebtn .mb{width:42px;height:42px}}
 </style>
 </head>
 <body>
